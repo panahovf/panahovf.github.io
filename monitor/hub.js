@@ -88,5 +88,19 @@ function miniMap(measures, year, w = 114, h = 76) {
   return svg;
 }
 
+// The briefing's line (data-brief = its brief.json): the latest edition's headline and when it went out. It has no
+// number and no line to draw, so it reads a different small file from the topic tiles.
+async function briefingLine(line) {
+  try {
+    const b = await getJSON(line.dataset.brief);
+    line.querySelector("h2").textContent = b.headline;
+    line.querySelector(".l").textContent = `${b.date} · ${b.read}`;
+    line.href = b.url;
+  } catch (e) {
+    console.warn("Briefing line:", e);
+  }
+}
+
 document.querySelectorAll("[data-tile]").forEach(topicTile);
 document.querySelectorAll("[data-galaxy]").forEach(galaxyTile);
+document.querySelectorAll("[data-brief]").forEach(briefingLine);

@@ -12,6 +12,18 @@
 .brand .by { color: var(--muted); }
 .brand .by:hover { color: var(--ink); }
 
+/* The briefing's line, above the tiles. It borrows the blue rule that runs down
+   The Story inside the briefing itself, and steps to the right when pointed at. */
+.brief { display: block; color: inherit; border-left: 3px solid var(--accent);
+         padding: 2px 0 2px 18px; margin-bottom: 30px; transition: transform .14s ease; }
+.brief:hover { text-decoration: none; transform: translateX(6px); }
+.brief .k { display: block; font-size: .72rem; font-weight: 500; letter-spacing: .14em;
+            text-transform: uppercase; color: var(--accent); }
+.brief h2 { font-family: var(--display); font-size: 1.32rem; font-weight: 700;
+            letter-spacing: -.025em; line-height: 1.22; margin: 3px 0 0; }
+/* the date reads like a tile's label, not like a stamp */
+.brief .l { font-size: .84rem; color: var(--muted); margin-top: 4px; }
+
 /* one tile per page */
 .topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding-bottom: 30px; }
 @media (min-width: 1041px) {
