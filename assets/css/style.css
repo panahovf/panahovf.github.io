@@ -115,27 +115,18 @@ a:hover { text-decoration: underline; text-underline-offset: 3px; }
 /* the closing personal line sits apart from the body copy — same type, just a rule above */
 .hero hr { border: 0; border-top: 1px solid var(--line); margin: 21px 0 15px; }
 
-/* two-layer portrait: risograph illustration over the photograph.
-   Both layers are pinned to the same box, so they crop identically at
-   any size and never drift. Hover fades the illustration away. */
+/* hero portrait: one image pinned to the box, cropped from the top
+   so the head never sits against the upper edge. */
 .portrait {
   position: relative; margin: 0; align-self: stretch;
   overflow: hidden; border-radius: 22px;
-  background: #ccd8d7;             /* matches the render's own ground */
+  background: #b4c8f3;             /* matches the portrait's own ground */
   min-height: 460px;
 }
 .portrait img {
   position: absolute; inset: 0;
   width: 100%; height: 100%;
   object-fit: cover; object-position: 50% 8%;
-}
-.portrait-riso { transition: opacity 550ms ease; }
-
-@media (hover: hover) {
-  .portrait:hover .portrait-riso { opacity: 0; }
-}
-@media (prefers-reduced-motion: reduce) {
-  .portrait-riso { transition: none; }
 }
 
 /* social row under the intro */
