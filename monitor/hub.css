@@ -24,6 +24,25 @@
 /* the date reads like a tile's label, not like a stamp */
 .brief .l { font-size: .84rem; color: var(--muted); margin-top: 4px; }
 
+/* The year-end article: a wide dark card between the briefing's line and the tiles. */
+.feature { position: relative; display: block; overflow: hidden; border-radius: 16px; background: #10141b; color: #fff; margin-bottom: 30px; }
+.feature:hover { text-decoration: none; }
+.feature .art { position: absolute; inset: 0; background: url(../assets/img/ev-2026.jpg) right center / 78% 100% no-repeat; }
+.feature .shade { position: absolute; inset: 0; background: linear-gradient(90deg, rgba(12,15,21,.96) 0%, rgba(12,15,21,.78) 42%, rgba(12,15,21,.08) 100%); }
+.feature .in { position: relative; padding: 34px 34px 36px; max-width: 640px; }
+.feature .k { display: block; font-size: .72rem; font-weight: 500; letter-spacing: .14em; text-transform: uppercase; color: #8ea6ff; }
+.feature h2 { font: 700 clamp(2.2rem, 5vw, 3rem)/1.04 var(--display); letter-spacing: -.03em; color: #fff; margin: 8px 0 10px; }
+.feature h2 span { color: #8ea6ff; }
+.feature p { color: #c9ced8; margin: 0; line-height: 1.5; }
+.feature .meta { display: block; margin-top: 14px; font-size: .82rem; color: #9aa1ab; }
+.feature .go { display: inline-block; margin-top: 18px; background: #fff; color: #14171c; border-radius: 999px; padding: 9px 18px; font-size: .86rem; font-weight: 500; }
+.feature:hover .go { background: var(--accent); color: #fff; }
+@media (max-width: 560px) {
+  .feature .in { padding: 24px 22px; }
+  .feature .art { background-size: cover; }
+  .feature .shade { background: linear-gradient(90deg, rgba(12,15,21,.94) 0%, rgba(12,15,21,.72) 100%); }
+}
+
 /* one tile per page */
 .topics { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; padding-bottom: 30px; }
 @media (min-width: 1041px) {
